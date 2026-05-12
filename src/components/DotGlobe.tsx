@@ -284,9 +284,9 @@ export function DotGlobe({ onSelectIndex, selectedIndex }: Props) {
         raycast={(raycaster, intersects) => {
           // Use a tighter threshold so we don't pick a neighbour when the
           // user clicks near a dot.
+          if (!pointsRef.current) return;
           const prev = raycaster.params.Points.threshold;
           raycaster.params.Points.threshold = 0.03;
-          // @ts-expect-error - Points has internal raycast we want to call
           Points.prototype.raycast.call(pointsRef.current, raycaster, intersects);
           raycaster.params.Points.threshold = prev;
         }}
